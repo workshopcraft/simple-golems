@@ -157,8 +157,6 @@
   "message.simplegolems.wrong_tool.guard": "A guard golem fights with a sword or an axe",
   "gui.simplegolems.programmer.copy": "Copy",
   "gui.simplegolems.programmer.clear": "Clear",
-  "gui.simplegolems.programmer.card": "Card",
-  "gui.simplegolems.programmer.copy_to": "Copy to",
   "tooltip.simplegolems.program.blank": "Blank, write a program in a Golem Programmer",
   "tooltip.simplegolems.program.courier_filter": "Courier filter",
   "tooltip.simplegolems.augmented": "Augmented",
@@ -177,8 +175,6 @@
   "message.simplegolems.route.full": "A patrol route holds at most %s points",
   "message.simplegolems.route.not_guard": "That card holds another job's program. Clear it in a programmer first",
   "gui.simplegolems.programmer.route": "Route: %s",
-  "gui.simplegolems.programmer.job": "Job the card is written for",
-  "gui.simplegolems.programmer.no_settings": "No settings, just the filter",
   "tooltip.simplegolems.program.route": "Patrol route: %s points",
   "tooltip.simplegolems.program.guard": "Guard program",
   "tooltip.simplegolems.program.farmer": "Farmer program",
@@ -261,5 +257,7 @@
   "program.simplegolems.mode.blacklist": "Blacklist",
   "message.simplegolems.status.needs.seeds": "%s needs seeds in storage to plant",
   "message.simplegolems.status.needs.saplings": "%s needs saplings in storage to plant",
-  "message.simplegolems.status.needs.dye": "%s needs dye in storage"
+  "message.simplegolems.status.needs.dye": "%s needs dye in storage",
+  "gui.simplegolems.programmer.copy.tip": "Writes the program on to the card under this button",
+  "gui.simplegolems.programmer.clear.tip": "Wipes the card under this button"
 }
