@@ -10,7 +10,10 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
-//? if >=26.1 {
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+*///?} else if >=26.1 {
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 //?} else {
@@ -68,8 +71,13 @@ public class ProgrammerScreen extends AbstractContainerScreen<ProgrammerMenu> {
         for (int i = 0; i < settings.length; i++) {
             shownValues[i] = menu.option(i);
             Button b = settings[i];
+            //? if >=26.4 {
+            /*b.setVisible(i < kind.settings().size());
+            if (!b.isVisible()) continue;*/
+            //?} else {
             b.visible = i < kind.settings().size();
             if (!b.visible) continue;
+            //?}
             Component value = ProgramCardItem.valueName(kind, i, menu.option(i));
             b.setMessage(value);
             b.setTooltip(Tooltip.create(Component.translatable("%s: %s", ProgramCardItem.settingName(kind, i), value)));
@@ -82,7 +90,17 @@ public class ProgrammerScreen extends AbstractContainerScreen<ProgrammerMenu> {
 
     private static final int LABEL = 0xFFF2E2D2;
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        refresh();
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos, topPos, 0.0F, 0.0F, imageWidth, imageHeight, 256, 256);
+    }
+
+    @Override
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+    *///?} else if >=26.1 {
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         refresh();
@@ -92,6 +110,8 @@ public class ProgrammerScreen extends AbstractContainerScreen<ProgrammerMenu> {
 
     @Override
     protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
+    //?}
+    //? if >=26.1 {
         graphics.text(font, title, titleLabelX, titleLabelY, LABEL, false);
         graphics.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, LABEL, false);
         if (menu.kind() == GolemProgram.Kind.GUARD) graphics.text(font, route(), 125, 45, LABEL, false);

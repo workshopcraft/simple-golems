@@ -59,7 +59,7 @@ public class ProgrammerMenu extends AbstractContainerMenu {
         addSlot(new CardSlot(cards, CARD_SLOT, 17, 27));
         addSlot(new CardSlot(cards, COPY_SLOT, 17, 53));
         for (int i = 0; i < FILTER_SLOTS; i++) {
-            addSlot(new Slot(ghosts, i, 63 + i % 3 * 18, 18 + i / 3 * 18) {
+            addSlot(new Slot(ghosts, i, 63 + i % 3 * 18, 18 + i / 3 * 18/*? if >=26.4 {*//*, Slot.Section.CONTAINER*//*?}*/) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return false;
@@ -264,7 +264,7 @@ public class ProgrammerMenu extends AbstractContainerMenu {
 
     private static class CardSlot extends Slot {
         CardSlot(Container container, int index, int x, int y) {
-            super(container, index, x, y);
+            super(container, index, x, y/*? if >=26.4 {*//*, Slot.Section.CONTAINER*//*?}*/);
         }
 
         @Override

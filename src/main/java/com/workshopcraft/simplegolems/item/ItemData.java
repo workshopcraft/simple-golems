@@ -69,7 +69,10 @@ public final class ItemData {
         return ItemStack.OPTIONAL_CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), tag).result().orElse(ItemStack.EMPTY);
     }
     //?} else {
-    /*public record Key<T>(String name, Codec<T> codec) {}
+    /*// 1.20.1 has no ItemStack codec, stacks are stored as their saved tag
+    public static final Codec<ItemStack> STACK_CODEC = CompoundTag.CODEC.xmap(ItemStack::of, stack -> stack.save(new CompoundTag()));
+
+    public record Key<T>(String name, Codec<T> codec) {}
 
     public static <T> T get(ItemStack stack, Key<T> key) {
         CompoundTag tag = stack.getTagElement(SimpleGolems.MOD_ID);

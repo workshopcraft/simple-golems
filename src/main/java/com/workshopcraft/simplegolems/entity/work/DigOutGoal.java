@@ -259,7 +259,7 @@ public class DigOutGoal extends Goal {
         ItemStack carried = golem.getCarried().get(slot);
         BlockState state = ((BlockItem) carried.getItem()).getBlock().defaultBlockState();
         level().setBlockAndUpdate(p, state);
-        level().playSound(null, p, state.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 0.8F, 1.0F);
+        level().playSound(null, p, /*? if >=26.4 {*//*state.getSounds(level()).placeSound().orElseThrow()*//*?} else {*/state.getSoundType().getPlaceSound()/*?}*/, SoundSource.BLOCKS, 0.8F, 1.0F);
         carried.shrink(1);
         golem.carriedChanged();
         golem.swing(InteractionHand.OFF_HAND);

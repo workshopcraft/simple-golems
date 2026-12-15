@@ -214,7 +214,7 @@ public class FarmerWork implements JobWork {
                 golem.carriedChanged();
             } else if (tillable(level, pos) && !golem.getTool().isEmpty()) {
                 level.setBlockAndUpdate(pos, Blocks.FARMLAND.defaultBlockState());
-                level.playSound(null, pos, SoundEvents.HOE_TILL, SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.playSound(null, pos, SoundEvents.HOE_TILL/*? if >=26.3 {*//*.value()*//*?}*/, SoundSource.BLOCKS, 1.0F, 1.0F);
                 Mc.wear(golem.getTool(), golem);
             }
             return;
@@ -255,7 +255,7 @@ public class FarmerWork implements JobWork {
         }
         if (bin == null) return;
         for (ItemStack d : drops) {
-            if (d.isEmpty() || !ComposterBlock.COMPOSTABLES.containsKey(d.getItem()) || isFood(d) || !(d.getItem() instanceof BlockItem)) continue;
+            if (d.isEmpty() || !/*? if >=26.3 {*//*d.has(net.minecraft.core.component.DataComponents.COMPOSTABLE)*//*?} else {*/ComposterBlock.COMPOSTABLES.containsKey(d.getItem())/*?}*/ || isFood(d) || !(d.getItem() instanceof BlockItem)) continue;
             int carried = 0;
             for (ItemStack c : golem.getCarried()) if (Mc.sameItem(c, d)) carried += c.getCount();
             while (!d.isEmpty() && (carried >= SEED_KEEP || !tilling(golem.program()))) {

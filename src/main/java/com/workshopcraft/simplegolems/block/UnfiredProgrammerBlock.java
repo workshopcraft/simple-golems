@@ -34,7 +34,7 @@ public class UnfiredProgrammerBlock extends Block {
     }
 
     @Override
-    //? if >=1.21.2 {
+    //? if >=1.21 {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
     //?} else {
     /*public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
@@ -44,12 +44,12 @@ public class UnfiredProgrammerBlock extends Block {
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    /*? if <1.21 {*//*public*//*?} else {*/protected/*?}*/ BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    /*? if <1.21 {*//*public*//*?} else {*/protected/*?}*/ BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 

@@ -65,6 +65,10 @@ public class LumberWork implements JobWork {
         return !logs;
     }
 
+    //? if 26.2 {
+    /*private static final net.minecraft.tags.TagKey<Block> SAPLINGS = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.withDefaultNamespace("saplings"));
+    *///?}
+
     // saplings in the filter pick what it plants; with none, any sapling
     static Predicate<ItemStack> saplings(@Nullable GolemProgram p) {
         if (p == null) return s -> true;
@@ -159,7 +163,7 @@ public class LumberWork implements JobWork {
         if (!s.canBeReplaced() || !s.getFluidState().isEmpty() || !level.getBlockState(p.below()).is(BlockTags.SUBSTRATE_OVERWORLD)) return false;
         for (BlockPos n : BlockPos.betweenClosed(p.offset(-1, 0, -1), p.offset(1, 1, 1))) {
             BlockState ns = level.getBlockState(n);
-            if (ns.is(ModTags.LOGS) || ns.is(BlockTags.SAPLINGS)) return false;
+            if (ns.is(ModTags.LOGS) || ns.is(/*? if 26.2 {*//*SAPLINGS*//*?} else {*/BlockTags.SAPLINGS/*?}*/)) return false;
         }
         return true;
     }

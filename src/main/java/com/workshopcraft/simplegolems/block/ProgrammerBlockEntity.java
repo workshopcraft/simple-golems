@@ -5,7 +5,9 @@ import com.workshopcraft.simplegolems.registry.ModContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
@@ -65,6 +67,7 @@ public class ProgrammerBlockEntity extends BaseContainerBlockEntity {
         return Component.translatable("container.simplegolems.programmer");
     }
 
+    //? if >=1.20.5 {
     @Override
     protected NonNullList<ItemStack> getItems() {
         return items;
@@ -74,6 +77,48 @@ public class ProgrammerBlockEntity extends BaseContainerBlockEntity {
     protected void setItems(NonNullList<ItemStack> items) {
         for (int i = 0; i < CARD_SLOTS; i++) this.items.set(i, i < items.size() ? items.get(i) : ItemStack.EMPTY);
     }
+    //?} else {
+    /*// 1.20.1 BaseContainerBlockEntity has no item list helpers, so the Container methods live here
+    @Override
+    public boolean isEmpty() {
+        for (ItemStack s : items) if (!s.isEmpty()) return false;
+        return true;
+    }
+
+    @Override
+    public ItemStack getItem(int slot) {
+        return items.get(slot);
+    }
+
+    @Override
+    public ItemStack removeItem(int slot, int count) {
+        ItemStack out = ContainerHelper.removeItem(items, slot, count);
+        if (!out.isEmpty()) setChanged();
+        return out;
+    }
+
+    @Override
+    public ItemStack removeItemNoUpdate(int slot) {
+        return ContainerHelper.takeItem(items, slot);
+    }
+
+    @Override
+    public void setItem(int slot, ItemStack stack) {
+        items.set(slot, stack);
+        if (stack.getCount() > getMaxStackSize()) stack.setCount(getMaxStackSize());
+        setChanged();
+    }
+
+    @Override
+    public boolean stillValid(Player player) {
+        return Container.stillValidBlockEntity(this, player);
+    }
+
+    @Override
+    public void clearContent() {
+        items.clear();
+    }
+    *///?}
 
     @Override
     public int getContainerSize() {
@@ -128,8 +173,7 @@ public class ProgrammerBlockEntity extends BaseContainerBlockEntity {
         tag.put("filter", list);
     }
     //?} else {
-    /^@Override
-    public void load(CompoundTag tag) {
+    /^public void load(CompoundTag tag) {
         super.load(tag);
         ContainerHelper.loadAllItems(tag, items);
         ListTag list = tag.getList("filter", Tag.TAG_COMPOUND);

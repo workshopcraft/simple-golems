@@ -142,7 +142,7 @@ public class GolemItem extends Item {
             golem.setYHeadRot(yaw);
             golem.setYBodyRot(yaw);
             server.addFreshEntity(golem);
-            level.playSound(null, golem.getX(), golem.getY(), golem.getZ(), SoundEvents.DECORATED_POT_PLACE, SoundSource.NEUTRAL, 0.8F, 1.3F);
+            level.playSound(null, golem.getX(), golem.getY(), golem.getZ(), /*? if >=26.4 {*//*SoundEvents.DECORATED_POT.placeSound().orElseThrow()*//*?} else {*/SoundEvents.DECORATED_POT_PLACE/*?}*/, SoundSource.NEUTRAL, 0.8F, 1.3F);
             golem.gameEvent(GameEvent.ENTITY_PLACE, context.getPlayer());
         }
         stack.shrink(1);

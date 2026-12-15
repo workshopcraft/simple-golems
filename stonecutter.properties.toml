@@ -80,3 +80,19 @@ mod.pack_min = "97"
 mod.pack_max = "121"
 deps.neo_compat = "[26.3.0.0-beta,)"
 deps.neo_fml_compat = "[4,)"
+
+[fabric."26.4"]
+loomx.loom_version = "1.19.7"
+mod.mc_compat = ">=26.4 <26.5"
+deps.fabric_api = "0.169.3+26.4"
+deps.fabric_loader = "0.20.1"
+mod.pack_min = "104"
+mod.pack_max = "129"
+
+[neoforge."26.4"]
+mod.mc_compat = "[26.4, 26.5)"
+deps.neo_loader = "26.4.0.2-beta"
+deps.neo_compat = "[26.4.0.0-beta,)"
+deps.neo_fml_compat = "[4,)"
+mod.pack_min = "104"
+mod.pack_max = "129"

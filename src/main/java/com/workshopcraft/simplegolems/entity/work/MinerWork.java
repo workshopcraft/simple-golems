@@ -416,7 +416,7 @@ public class MinerWork implements JobWork {
             ItemStack carried = golem.getCarried().get(slot);
             BlockState state = ((BlockItem) carried.getItem()).getBlock().defaultBlockState();
             level.setBlockAndUpdate(pos, state);
-            level.playSound(null, pos, state.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 0.8F, 1.0F);
+            level.playSound(null, pos, /*? if >=26.4 {*//*state.getSounds(level).placeSound().orElseThrow()*//*?} else {*/state.getSoundType().getPlaceSound()/*?}*/, SoundSource.BLOCKS, 0.8F, 1.0F);
             carried.shrink(1);
             golem.carriedChanged();
             return;
@@ -425,7 +425,7 @@ public class MinerWork implements JobWork {
             for (ItemStack c : golem.getCarried()) {
                 if (!c.is(Items.TORCH)) continue;
                 level.setBlockAndUpdate(pos, Blocks.TORCH.defaultBlockState());
-                level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.8F, 1.0F);
+                level.playSound(null, pos, /*? if >=26.4 {*//*SoundEvents.WOOD.placeSound().orElseThrow()*//*?} else {*/SoundEvents.WOOD_PLACE/*?}*/, SoundSource.BLOCKS, 0.8F, 1.0F);
                 c.shrink(1);
                 golem.carriedChanged();
                 break;

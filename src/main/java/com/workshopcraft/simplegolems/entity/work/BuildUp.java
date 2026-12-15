@@ -148,7 +148,7 @@ public class BuildUp {
         ItemStack carried = golem.getCarried().get(slot);
         BlockState state = ((BlockItem) carried.getItem()).getBlock().defaultBlockState();
         level.setBlockAndUpdate(floor, state);
-        level.playSound(null, floor, state.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 0.8F, 1.0F);
+        level.playSound(null, floor, /*? if >=26.4 {*//*state.getSounds(level).placeSound().orElseThrow()*//*?} else {*/state.getSoundType().getPlaceSound()/*?}*/, SoundSource.BLOCKS, 0.8F, 1.0F);
         carried.shrink(1);
         golem.carriedChanged();
         golem.swing(InteractionHand.OFF_HAND);

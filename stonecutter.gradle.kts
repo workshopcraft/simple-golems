@@ -26,4 +26,12 @@ stonecutter parameters {
     replacements.string(current.parsed < "1.20.5") {
         replace("PathType.", "BlockPathTypes.")
     }
+
+    // 26.4: block sounds are registry keys and Mth.clamp moved to Math.clamp
+    replacements.string(current.parsed >= "26.4") {
+        replace("import net.minecraft.world.level.block.SoundType;", "import net.minecraft.resources.ResourceKey; import net.minecraft.world.level.block.sounds.BlockSoundSet; import net.minecraft.world.level.block.sounds.BlockSoundSets;")
+        replace("SoundType.", "BlockSoundSets.")
+        replace("SoundType sound", "ResourceKey<BlockSoundSet> sound")
+        replace("Mth.clamp(", "Math.clamp(")
+    }
 }

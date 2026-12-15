@@ -98,7 +98,7 @@ tasks {
             "neoforge" to sc.properties.get<String>("deps.neo_compat"),
             "fml" to sc.properties.get<String>("deps.neo_fml_compat"),
             "exdeorum" to packProp("deps.exdeorum_range"),
-            "logo_key" to if (sc.current.parsed >= "26.3") "iconFile" else "logoFile",
+            "logo_key" to if (sc.current.parsed >= "26.2") "iconFile" else "logoFile",
             "pack_format" to packProp("mod.pack_format"),
             "pack_min" to packProp("mod.pack_min"),
             "pack_max" to packProp("mod.pack_max"),
@@ -107,6 +107,25 @@ tasks {
         filesMatching(listOf("META-INF/neoforge.mods.toml", "pack.mcmeta")) { expand(props) }
         exclude("fabric.mod.json", "META-INF/mods.toml")
         if (!modern) exclude("$modId.accesswidener", "META-INF/accesstransformer.cfg")
+        // 26.3+ loot tables take "condition" keyed by "type" instead of a "conditions" list
+        if (sc.current.parsed >= "26.3") {
+            val lootDir = destinationDir.resolve("data/$modId/loot_table")
+            doLast {
+                lootDir.walkTopDown().filter { it.isFile && it.extension == "json" }.forEach { f ->
+                    val root = groovy.json.JsonSlurper().parse(f) as MutableMap<String, Any?>
+                    for (pool in root["pools"] as List<MutableMap<String, Any?>>) {
+                        pool.remove("conditions")?.let { list ->
+                            val c = (list as List<Map<String, Any?>>).single()
+                            val m = LinkedHashMap<String, Any?>()
+                            m["type"] = c["condition"]
+                            c.forEach { (k, v) -> if (k != "condition") m[k] = v }
+                            pool["condition"] = m
+                        }
+                    }
+                    f.writeText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(root)))
+                }
+            }
+        }
     }
 
     named("createMinecraftArtifacts") {

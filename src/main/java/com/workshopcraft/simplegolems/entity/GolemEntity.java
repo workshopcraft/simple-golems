@@ -1048,7 +1048,7 @@ public class GolemEntity extends AbstractGolem {
                 } else {
                     setAugmented(true);
                     Mc.consume(held, 1, player);
-                    playSound(SoundEvents.AMETHYST_BLOCK_PLACE, 0.8F, 1.3F);
+                    playSound(/*? if >=26.4 {*//*SoundEvents.AMETHYST_BLOCK.placeSound().orElseThrow()*//*?} else {*/SoundEvents.AMETHYST_BLOCK_PLACE/*?}*/, 0.8F, 1.3F);
                     tell(player, "augmented");
                 }
             }
@@ -1430,7 +1430,7 @@ public class GolemEntity extends AbstractGolem {
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
-        playSound(SoundEvents.MUD_BRICKS_STEP, 0.5F, 1.4F);
+        playSound(/*? if >=26.4 {*//*SoundEvents.MUD_BRICKS.stepSound().orElseThrow()*//*?} else {*/SoundEvents.MUD_BRICKS_STEP/*?}*/, 0.5F, 1.4F);
     }
 
     @Override

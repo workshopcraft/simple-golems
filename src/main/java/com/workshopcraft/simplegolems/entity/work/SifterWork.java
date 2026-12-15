@@ -76,7 +76,7 @@ public class SifterWork extends StationWork {
             golem.carriedChanged();
         }
         h.sift(sieve, level);
-        golem.playSound(SoundEvents.SAND_HIT, 0.6F, 1.0F);
+        golem.playSound(/*? if >=26.4 {*//*SoundEvents.SAND.hitSound().orElseThrow()*//*?} else {*/SoundEvents.SAND_HIT/*?}*/, 0.6F, 1.0F);
         collect(golem, level, pos);
     }
 }

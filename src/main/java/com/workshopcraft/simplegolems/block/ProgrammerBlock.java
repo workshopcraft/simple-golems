@@ -28,7 +28,7 @@ import net.minecraft.world.InteractionHand;
 *///?}
 
 public class ProgrammerBlock extends BaseEntityBlock {
-    //? if >=1.20.3 {
+    //? if >=1.20.3 && <26.3 {
     public static final MapCodec<ProgrammerBlock> CODEC = simpleCodec(ProgrammerBlock::new);
     //?}
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
@@ -38,7 +38,7 @@ public class ProgrammerBlock extends BaseEntityBlock {
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    //? if >=1.20.3 {
+    //? if >=1.20.3 && <26.3 {
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {
         return CODEC;
@@ -51,7 +51,7 @@ public class ProgrammerBlock extends BaseEntityBlock {
     }
 
     @Override
-    //? if >=1.21.2 {
+    //? if >=1.21 {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof ProgrammerBlockEntity be) player.openMenu(be);
         return InteractionResult.SUCCESS;
@@ -84,12 +84,12 @@ public class ProgrammerBlock extends BaseEntityBlock {
     *///?}
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    /*? if <1.21 {*//*public*//*?} else {*/protected/*?}*/ BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    /*? if <1.21 {*//*public*//*?} else {*/protected/*?}*/ BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 

@@ -23,7 +23,7 @@ public record GolemProgram(Kind kind, List<ItemStack> filter, List<Integer> opti
     public static final GolemProgram COURIER_EMPTY = new GolemProgram(Kind.COURIER_FILTER, List.of());
     public static final Codec<GolemProgram> CODEC = RecordCodecBuilder.create(i -> i.group(
             Kind.CODEC.optionalFieldOf("kind", Kind.COURIER_FILTER).forGetter(GolemProgram::kind),
-            ItemStack.OPTIONAL_CODEC.listOf().optionalFieldOf("filter", List.of()).forGetter(GolemProgram::filter),
+            /*? if >=1.20.5 {*/ItemStack.OPTIONAL_CODEC/*?} else {*//*ItemData.STACK_CODEC*//*?}*/.listOf().optionalFieldOf("filter", List.of()).forGetter(GolemProgram::filter),
             Codec.INT.listOf().optionalFieldOf("options", List.of()).forGetter(GolemProgram::options),
             BlockPos.CODEC.listOf().optionalFieldOf("route", List.of()).forGetter(GolemProgram::route)
     ).apply(i, GolemProgram::new));

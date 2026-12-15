@@ -76,6 +76,25 @@ tasks {
             exclude("$modId.accesswidener", "META-INF/accesstransformer.cfg")
         }
         if (legacy) legacyResources(modId)
+        // 26.3+ loot tables take "condition" keyed by "type" instead of a "conditions" list
+        if (sc.current.parsed >= "26.3") {
+            val lootDir = destinationDir.resolve("data/$modId/loot_table")
+            doLast {
+                lootDir.walkTopDown().filter { it.isFile && it.extension == "json" }.forEach { f ->
+                    val root = groovy.json.JsonSlurper().parse(f) as MutableMap<String, Any?>
+                    for (pool in root["pools"] as List<MutableMap<String, Any?>>) {
+                        pool.remove("conditions")?.let { list ->
+                            val c = (list as List<Map<String, Any?>>).single()
+                            val m = LinkedHashMap<String, Any?>()
+                            m["type"] = c["condition"]
+                            c.forEach { (k, v) -> if (k != "condition") m[k] = v }
+                            pool["condition"] = m
+                        }
+                    }
+                    f.writeText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(root)))
+                }
+            }
+        }
     }
 
     withType<Jar> {

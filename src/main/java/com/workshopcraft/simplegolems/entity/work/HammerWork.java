@@ -97,7 +97,7 @@ public class HammerWork extends StationWork {
         if (!clearSpot(golem, level, spot)) return;
         BlockState state = ((BlockItem) in.getItem()).getBlock().defaultBlockState();
         level.setBlockAndUpdate(spot, state);
-        level.playSound(null, spot, state.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 0.8F, 1.0F);
+        level.playSound(null, spot, /*? if >=26.4 {*//*state.getSounds(level).placeSound().orElseThrow()*//*?} else {*/state.getSoundType().getPlaceSound()/*?}*/, SoundSource.BLOCKS, 0.8F, 1.0F);
         in.shrink(1);
         golem.carriedChanged();
     }
