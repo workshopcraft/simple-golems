@@ -95,6 +95,20 @@ tasks {
                 }
             }
         }
+        // 26.4 crafting recipes only take the building, equipment and redstone categories, the rest leave it out
+        if (sc.current.parsed >= "26.4") {
+            val recipeDir = destinationDir.resolve("data/$modId/recipe")
+            doLast {
+                recipeDir.walkTopDown().filter { it.isFile && it.extension == "json" }.forEach { f ->
+                    val root = groovy.json.JsonSlurper().parse(f) as MutableMap<String, Any?>
+                    val type = root["type"] as String
+                    if (type.startsWith("minecraft:crafting") && root["category"] !in listOf(null, "building", "equipment", "redstone")) {
+                        root.remove("category")
+                        f.writeText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(root)) + "\n")
+                    }
+                }
+            }
+        }
     }
 
     withType<Jar> {
